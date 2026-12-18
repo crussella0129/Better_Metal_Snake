@@ -26,6 +26,29 @@ import csv
 # --> jm, excellent
 import json 
 
+class file(): # file class to handle file operations
+    def __init__(self,  input_path): # constructor method to initialize the file class
+        self.input_path = input_path
+    def getRowNumber(self, row_index): # a method to get the number 
+        # of rows in the file
+        return len(rows) # returns the number of rows in the file, per the 
+        # row_index passed to the method
+    def getColNumber(self, col_index): # a method to get the number 
+        #of columns in the file
+        return len(rows[0]) # returns the number of columns in the file, 
+        # per the col_index passed to the method
+    def getCellByXY(self, row_index, col_index): # a method to get 
+        # the value of a cell in the file by its row and column index
+        return rows[row_index][col_index] # returns the value of the cell in 
+        # the file at the specified row and column index
+    def writeCellByXY(self, row_index, col_index, value): # a method to write 
+        #a value to a cell in the file by its row and column index
+        rows[row_index][col_index] = value # writes the specified value to the 
+        # cell in the file at the specified row and column index
+        with open(input_path.replace(".csv", ".json"), mode="w", encoding="utf-8", newline="") as out_f: # open the output file in write mode to save the changes made to the cell
+            json.dump(rows, out_f, indent=4) # writes the updated rows to the output file in JSON format with an indentation of 4 spaces
+
+
 # Get the command line arguments passed to the script, excluding the script
 # name itself. This is done by slicing the sys.argv list starting from index 1.
 # The resulting list of arguments is stored in the variable cli_args.
@@ -44,7 +67,7 @@ if not cli_args:
     # --> jm, in the future you will probably want to have more robust processing
     #         of commandline flags and error handling. sys.exit is pretty rude. 
     #         When you exit, probably the very nicest thing you can do is emit what 
-    #         happened, with exit codes, in json on stdout.
+    #         happened, with exit codes, in json on stdout
     sys.exit("Usage: script.py <filename>") 
 
 # Get the first command line argument passed to the script, which is expected
@@ -74,3 +97,4 @@ with open(input_path.replace(".csv", ".json"), mode="w", encoding="utf-8", newli
     #         to be checking here for like.. errors and things you don't
     #         expect because everyone fucks up json, including json.
     json.dump(rows, out_f, indent=4)
+

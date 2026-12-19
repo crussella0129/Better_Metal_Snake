@@ -1,0 +1,6 @@
+service,enabled,host,port,timeout_sec,notes
+auth_api,TRUE,127.0.0.1,8001,1.5,Core login and token service
+legacy_ftp,FALSE,127.0.0.1,21,5.0,Deprecated file server
+web_dashboard,TRUE,0.0.0.0,3000,2.0,Frontend UI
+billing_worker,FALSE,127.0.0.1,8002,3.0,Disabled in local dev
+metrics_exporter,TRUE,127.0.0.1,9090,0.75,
